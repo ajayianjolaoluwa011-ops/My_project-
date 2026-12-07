@@ -1,0 +1,949 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REVERIE</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #171923;
+    color: #F1E8DF;
+    font-family: 'Lato', sans-serif;
+}
+
+.hero {
+    position: relative;
+    width: 100%;
+    height: 480px;
+    overflow: hidden;
+    background: #171923;
+}
+
+.slideshow {
+    position: absolute;
+    inset: 0;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    animation: slideshow 60s infinite;
+}
+
+.slide:nth-child(1) { animation-delay: 0s; }
+.slide:nth-child(2) { animation-delay: 6s; }
+.slide:nth-child(3) { animation-delay: 12s; }
+.slide:nth-child(4) { animation-delay: 18s; }
+.slide:nth-child(5) { animation-delay: 24s; }
+.slide:nth-child(6) { animation-delay: 30s; }
+.slide:nth-child(7) { animation-delay: 36s; }
+.slide:nth-child(8) { animation-delay: 42s; }
+.slide:nth-child(9) { animation-delay: 48s; }
+.slide:nth-child(10) { animation-delay: 54s; }
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(23,25,35,0.10),
+        rgba(23,25,35,0.15) 30%,
+        rgba(23,25,35,0.65) 65%,
+        #171923 100%
+    );
+}
+
+.hero-header {
+    position: relative;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+.hero-header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 7vw, 75px);
+    letter-spacing: clamp(4px, 1vw, 9px);
+    color: #C5A46D;
+    animation: reveriePulse 5s ease-in-out infinite;
+}
+
+.hero-header p {
+    color: #F1E8DF;
+    font-size: clamp(12px, 2vw, 17px);
+    margin-top: 8px;
+}
+
+@keyframes slideshow {
+    0% { opacity: 0; }
+    2% { opacity: 1; }
+    8.5% { opacity: 1; }
+    10.5% { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+@keyframes reveriePulse {
+    0%, 100% { opacity: 0.88; transform: translateY(0); }
+    50% { opacity: 1; transform: translateY(-3px); }
+}
+
+/* COLLECTION */
+
+.collection {
+    padding: 75px 7%;
+    min-height: 600px;
+}
+
+.collection-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.eyebrow {
+    color: #C5A46D;
+    letter-spacing: 4px;
+    font-size: 11px;
+    margin-bottom: 12px;
+}
+
+.collection-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 55px);
+    font-weight: 400;
+    margin-bottom: 12px;
+}
+
+.collection-heading h2 span {
+    color: #C6A9B8;
+    font-style: italic;
+}
+
+.collection-intro {
+    color: #AAA6B5;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* SEARCH */
+
+.collection-tools {
+    max-width: 850px;
+    margin: auto;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #292B3A;
+    border: 1px solid rgba(198,169,184,0.2);
+    border-radius: 30px;
+    padding: 14px 20px;
+    margin-bottom: 25px;
+}
+
+.search-icon {
+    color: #C5A46D;
+    font-size: 23px;
+}
+
+.search-box input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #F1E8DF;
+    font-size: 14px;
+}
+
+.search-box input::placeholder {
+    color: #AAA6B5;
+}
+
+/* FILTERS */
+
+.category-filters {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 5px 0 15px;
+    scrollbar-width: none;
+}
+
+.category-filters::-webkit-scrollbar {
+    display: none;
+}
+
+.filter-btn {
+    flex-shrink: 0;
+    padding: 9px 19px;
+    border: 1px solid rgba(198,169,184,0.25);
+    border-radius: 25px;
+    background: transparent;
+    color: #AAA6B5;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: 'Lato', sans-serif;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: #C6A9B8;
+    color: #171923;
+    border-color: #C6A9B8;
+}
+
+/* COLLECTION TITLE */
+
+.collection-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 55px 0 22px;
+}
+
+.collection-top h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 500;
+}
+
+.collection-top p {
+    color: #AAA6B5;
+    font-size: 12px;
+}
+
+/* MOVIE GRID */
+
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 35px 22px;
+}
+
+.movie-card {
+    min-width: 0;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.movie-card:hover {
+    transform: translateY(-7px);
+}
+
+.movie-poster {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 9px;
+    display: block;
+    background: #292B3A;
+    border: 1px solid rgba(198,169,184,0.12);
+}
+
+.movie-info {
+    padding: 12px 2px;
+}
+
+.movie-info h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.movie-info p {
+    color: #AAA6B5;
+    font-size: 12px;
+}
+
+.movie-card:hover .movie-info h4 {
+    color: #C5A46D;
+}
+
+.no-results {
+    text-align: center;
+    color: #C6A9B8;
+    padding: 50px 10px;
+}
+
+/* MODAL */
+
+.movie-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0,0,0,0.82);
+    padding: 20px;
+    justify-content: center;
+    align-items: center;
+}
+
+.movie-modal.show {
+    display: flex;
+}
+
+.modal-content {
+    position: relative;
+    display: flex;
+    gap: 25px;
+    background: #292B3A;
+    border: 1px solid rgba(198,169,184,0.2);
+    border-radius: 14px;
+    padding: 28px;
+    width: 100%;
+    max-width: 650px;
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.modal-poster {
+    width: 180px;
+    height: 270px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+    background: #171923;
+}
+
+.modal-details {
+    padding-top: 10px;
+}
+
+.modal-details h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.modal-meta {
+    color: #C5A46D;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.modal-details .synopsis {
+    color: #C8C2CF;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.close-modal {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: transparent;
+    border: none;
+    color: #F1E8DF;
+    font-size: 28px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    .movie-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .hero {
+        height: 380px;
+    }
+
+    .hero-header {
+        padding-top: 25px;
+    }
+
+    .collection {
+        padding: 60px 5%;
+    }
+
+    .movie-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px 14px;
+    }
+
+    .collection-top h3 {
+        font-size: 23px;
+    }
+
+    .modal-content {
+        flex-direction: column;
+        align-items: center;
+        padding: 30px 20px;
+    }
+
+    .modal-poster {
+        width: 150px;
+        height: 225px;
+    }
+
+    .modal-details {
+        text-align: center;
+    }
+
+    .modal-details h2 {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<section class="hero">
+
+    <div class="slideshow">
+        <img src="c5b1247bec247e2ed9b11584899ab6b8.jpg" class="slide" alt="Cinematic landscape">
+        <img src="bf92915aad73b2349bc9cb4c2d312723.jpg" class="slide" alt="Dreamlike city">
+        <img src="03fc83cc58fc46dd82e47722d8a3b053.jpg" class="slide" alt="Fantasy scenery">
+        <img src="a9b51185e4115aa6bc7b5eef965a7758.jpg" class="slide" alt="Cinematic scenery">
+        <img src="1fcfa62bb9739a40900e4f7f71960a42.jpg" class="slide" alt="Dreamlike world">
+        <img src="1cc199f49d83c80a5b6e68a844e10288.jpg" class="slide" alt="Beautiful landscape">
+        <img src="1ec8c185fe4b2defd2abea94dfda983d.jpg" class="slide" alt="Mystical scenery">
+        <img src="3b885fe02e02f6e218874febc493e82d.jpg" class="slide" alt="Beautiful city">
+        <img src="0a8e5163066bf21d3be9b17587d7625d.jpg" class="slide" alt="Fantasy world">
+        <img src="4554a24e7adf4c1f24f67d73a503f292.jpg" class="slide" alt="Cinematic world">
+    </div>
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-header">
+        <h1>REVERIE</h1>
+        <p>There's a world waiting for you.</p>
+    </div>
+
+</section>
+</header>
+
+<main>
+<section class="collection" id="collection">
+
+    <div class="collection-heading">
+        <p class="eyebrow">A WORLD OF STORIES</p>
+        <h2>Find your next <span>reverie.</span></h2>
+        <p class="collection-intro">
+            Every story opens a door.
+            Where would you like to go?
+        </p>
+    </div>
+
+    <div class="collection-tools">
+
+        <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input
+                type="text"
+                id="movieSearch"
+                placeholder="Search movies, series, genres, years..."
+            >
+        </div>
+
+        <div class="category-filters">
+            <button class="filter-btn active" data-category="all">All</button>
+            <button class="filter-btn" data-category="movie">Movies</button>
+            <button class="filter-btn" data-category="series">Series</button>
+            <button class="filter-btn" data-category="anime">Anime</button>
+            <button class="filter-btn" data-category="animation">Animation</button>
+            <button class="filter-btn" data-category="romance">Romance</button>
+            <button class="filter-btn" data-category="korean">Korean</button>
+        </div>
+
+    </div>
+
+    <div class="collection-top">
+        <h3>Explore the collection</h3>
+        <p id="resultCount">Loading titles...</p>
+    </div>
+
+    <div class="movie-grid" id="movieGrid"></div>
+
+    <p class="no-results" id="noResults" hidden>
+        No stories found. Try another search.
+    </p>
+
+</section>
+</main>
+
+<div class="movie-modal" id="movieModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+
+        <button class="close-modal" id="closeModal" aria-label="Close">
+            &times;
+        </button>
+
+        <img src="" alt="" class="modal-poster" id="modalPoster">
+
+        <div class="modal-details">
+            <p class="eyebrow">ENTER THIS WORLD</p>
+            <h2 id="modalTitle"></h2>
+            <p class="modal-meta" id="modalMeta"></p>
+            <p class="synopsis" id="modalSynopsis"></p>
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+/* MOVIE COLLECTION
+   Format:
+   [Title, Year, Category, Genre, Synopsis, Poster]
+*/
+
+const movies = [
+
+["Inception",2010,"movie","Sci-Fi · Thriller","A skilled thief who enters people's dreams is given a chance to erase his past through one extraordinary assignment.","https://image.tmdb.org/t/p/w500/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg"],
+["The Dark Knight",2008,"movie","Action · Crime","Batman faces a criminal mastermind who throws Gotham into chaos.","https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg"],
+["Spirited Away",2001,"anime","Fantasy · Adventure","A young girl discovers a mysterious spirit world and must find her way home.","https://image.tmdb.org/t/p/w500/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg"],
+["Spider-Man: Across the Spider-Verse",2023,"animation","Animation · Adventure","Miles Morales travels across the multiverse and meets other Spider-People.","https://image.tmdb.org/t/p/w500/8Vt6mWEReuy4Of61Lnj5Xjtta7k.jpg"],
+["Stranger Things",2016,"series","Sci-Fi · Mystery","A group of friends encounter supernatural events in their small town.","https://image.tmdb.org/t/p/w500/49WJfeN0moxb9IPfGn8AIqMGskD.jpg"],
+["The Queen's Gambit",2020,"series","Drama","An orphaned chess prodigy rises through a competitive world.","https://image.tmdb.org/t/p/w500/zU0htwkhNvBQdVSIKB9s6hgVeFK.jpg"],
+["Crash Landing on You",2019,"korean romance","Romance · Drama","An unexpected accident brings a South Korean businesswoman into the life of a North Korean officer.",""],
+["Business Proposal",2022,"korean romance","Romance · Comedy","A woman attends a blind date in someone else's place and meets her company's CEO.",""],
+["La La Land",2016,"movie romance","Romance · Musical","A jazz musician and an aspiring actress fall in love while pursuing their dreams.","https://image.tmdb.org/t/p/w500/uDO8zWDhfWwoFdKS4fzkUJt0Rf0.jpg"],
+["Parasite",2019,"movie","Thriller · Drama","A struggling family becomes involved in the lives of a wealthy household.","https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg"],
+["Dune",2021,"movie","Sci-Fi · Adventure","A young nobleman becomes caught in a struggle over a valuable resource.","https://image.tmdb.org/t/p/w500/d5NXSklXo0qyIYkgV94XAgMIckC.jpg"],
+["Coco",2017,"animation","Animation · Fantasy","A young musician enters the Land of the Dead and uncovers his family's history.","https://image.tmdb.org/t/p/w500/gGEsBPAijhVUFoiNpg7ih9T4a9.jpg"],
+["Interstellar",2014,"movie","Sci-Fi · Adventure","A group of explorers travel beyond Earth in search of a future for humanity.",""],
+["The Lord of the Rings: The Fellowship of the Ring",2001,"movie","Fantasy · Adventure","A young hobbit begins a dangerous journey to protect Middle-earth.",""],
+["The Lord of the Rings: The Two Towers",2002,"movie","Fantasy · Adventure","The fellowship is divided as the fight for Middle-earth continues.",""],
+["The Lord of the Rings: The Return of the King",2003,"movie","Fantasy · Adventure","The final battle for Middle-earth approaches.",""],
+["Harry Potter and the Philosopher's Stone",2001,"movie","Fantasy · Adventure","A young boy discovers he is a wizard and enters a magical school.",""],
+["Harry Potter and the Chamber of Secrets",2002,"movie","Fantasy · Mystery","A mysterious force threatens students at Hogwarts.",""],
+["Harry Potter and the Prisoner of Azkaban",2004,"movie","Fantasy · Mystery","Harry learns more about his past as a dangerous prisoner escapes.",""],
+["Harry Potter and the Goblet of Fire",2005,"movie","Fantasy · Adventure","Harry is unexpectedly entered into a dangerous magical competition.",""],
+["The Hunger Games",2012,"movie","Sci-Fi · Adventure","A young woman volunteers for a televised competition in a divided society.",""],
+["Catching Fire",2013,"movie","Sci-Fi · Adventure","Katniss becomes a symbol of resistance after the previous games.",""],
+["The Maze Runner",2014,"movie","Sci-Fi · Mystery","A boy wakes up in a mysterious maze with no memory of his past.",""],
+["Divergent",2014,"movie","Sci-Fi · Action","A young woman discovers she does not fit into her society's strict categories.",""],
+["Everything Everywhere All at Once",2022,"movie","Sci-Fi · Comedy","An ordinary woman discovers extraordinary possibilities across multiple realities.",""],
+["The Truman Show",1998,"movie","Drama · Sci-Fi","A man begins to suspect that his entire life is part of a television show.",""],
+["Knives Out",2019,"movie","Mystery · Crime","A detective investigates the complicated family of a wealthy mystery writer.",""],
+["Glass Onion",2022,"movie","Mystery · Comedy","A group of guests gather on a private island for a mysterious invitation.",""],
+["Enola Holmes",2020,"movie","Mystery · Adventure","Sherlock Holmes's younger sister sets out to solve a mystery of her own.",""],
+["Enola Holmes 2",2022,"movie","Mystery · Adventure","Enola takes on her first official case as a detective.",""],
+["Little Women",2019,"movie romance","Drama · Romance","Four sisters navigate ambition, family and growing up.",""],
+["Pride & Prejudice",2005,"movie romance","Romance · Drama","Elizabeth Bennet and Mr Darcy struggle with first impressions and expectations.",""],
+["The Fault in Our Stars",2014,"movie romance","Romance · Drama","Two teenagers form a meaningful connection while facing difficult circumstances.",""],
+["10 Things I Hate About You",1999,"movie romance","Romance · Comedy","Two sisters navigate school, friendships and unexpected feelings.",""],
+["The Princess Diaries",2001,"movie","Comedy · Family","A teenager discovers she is heir to a European throne.",""],
+["Mulan",1998,"animation","Animation · Adventure","A young woman disguises herself to protect her family and country.",""],
+["Moana",2016,"animation","Animation · Adventure","A young voyager crosses the ocean to restore balance to her island.",""],
+["Inside Out",2015,"animation","Animation · Family","A young girl's emotions try to help her navigate a major life change.",""],
+["Inside Out 2",2024,"animation","Animation · Family","New emotions arrive as Riley enters another stage of growing up.",""],
+["Zootopia",2016,"animation","Animation · Mystery","A rabbit police officer teams up with a fox to solve a mystery.",""],
+["How to Train Your Dragon",2010,"animation","Animation · Adventure","A young Viking forms an unexpected friendship with a dragon.",""],
+["The Incredibles",2004,"animation","Animation · Action","A family of superheroes tries to live an ordinary life.",""],
+["Ratatouille",2007,"animation","Animation · Comedy","A rat with a passion for cooking dreams of becoming a chef.",""],
+["Up",2009,"animation","Animation · Adventure","An elderly man and a young scout embark on an unexpected journey.",""],
+["Finding Nemo",2003,"animation","Animation · Adventure","A clownfish crosses the ocean to find his missing son.",""],
+["Your Name",2016,"anime","Anime · Romance · Fantasy","Two teenagers mysteriously begin experiencing each other's lives.",""],
+["Weathering with You",2019,"anime","Anime · Fantasy · Romance","A young man meets a girl who seems able to influence the weather.",""],
+["A Silent Voice",2016,"anime","Anime · Drama","A former bully tries to make amends with a girl he once hurt.",""],
+["Howl's Moving Castle",2004,"anime","Anime · Fantasy","A young woman enters the strange world of a moving magical castle.",""],
+["Princess Mononoke",1997,"anime","Anime · Fantasy","A young warrior becomes caught between nature and human civilisation.",""],
+["My Neighbour Totoro",1988,"anime","Anime · Fantasy","Two sisters discover gentle forest spirits near their new home.",""],
+["The Boy and the Heron",2023,"anime","Anime · Fantasy","A young boy enters a strange world while coping with a family change.",""],
+["Jujutsu Kaisen 0",2021,"anime","Anime · Action","A student enters a world of curses and supernatural battles.",""],
+["Demon Slayer: Mugen Train",2020,"anime","Anime · Action","Tanjiro and his companions board a mysterious train.",""],
+["The First Slam Dunk",2022,"anime","Anime · Sports","A high school basketball team prepares for an important match.",""],
+["Naruto Shippuden",2007,"anime","Anime · Action","Naruto continues his journey to become a respected ninja.",""],
+["Attack on Titan",2013,"anime","Anime · Action · Mystery","Humanity struggles to survive behind enormous protective walls.",""],
+["Fullmetal Alchemist: Brotherhood",2009,"anime","Anime · Fantasy","Two brothers search for a way to restore what they lost.",""],
+["Hunter x Hunter",2011,"anime","Anime · Adventure","A young boy becomes a Hunter while searching for his father.",""],
+["Death Note",2006,"anime","Anime · Mystery","A student discovers a notebook with a mysterious power.",""],
+["Haikyu!!",2014,"anime","Anime · Sports","A determined volleyball player joins his high school's team.",""],
+["Fruits Basket",2019,"anime romance","Anime · Romance · Fantasy","A kind-hearted girl discovers a family's unusual secret.",""],
+["Violet Evergarden",2018,"anime","Anime · Drama","A former soldier learns to understand emotions through her work.",""],
+["Blue Lock",2022,"anime","Anime · Sports","Young footballers compete in an intense training programme.",""],
+["One Piece",1999,"anime","Anime · Adventure","A young pirate gathers a crew and searches for a legendary treasure.",""],
+["My Hero Academia",2016,"anime","Anime · Action","A boy without powers dreams of becoming a great hero.",""],
+["Arcane",2021,"animation","Animation · Fantasy · Drama","Two sisters find themselves on opposite sides of a conflict between cities.",""],
+["The Mitchells vs. the Machines",2021,"animation","Animation · Comedy","A family road trip becomes an unexpected adventure during a robot uprising.",""],
+["Puss in Boots: The Last Wish",2022,"animation","Animation · Adventure","Puss sets out on a journey to restore his lost wishes.",""],
+["The Wild Robot",2024,"animation","Animation · Adventure","A robot learns to survive and connect with the animals on an island.",""],
+["Kung Fu Panda",2008,"animation","Animation · Comedy","An unlikely hero discovers his potential as a martial artist.",""],
+["Shrek",2001,"animation","Animation · Comedy","An ogre sets out on a quest that changes his quiet life.",""],
+["The Lion King",1994,"animation","Animation · Adventure","A young lion faces his past and his responsibilities.",""],
+["Tangled",2010,"animation romance","Animation · Romance · Adventure","A young woman leaves her tower and discovers the world outside.",""],
+["Frozen",2013,"animation","Animation · Fantasy","Two sisters face a magical winter and learn about their bond.",""],
+["Encanto",2021,"animation","Animation · Fantasy","A girl from a magical family searches for her place in it.",""],
+["The Good Place",2016,"series","Comedy · Fantasy","A woman finds herself in an unusual afterlife neighbourhood.",""],
+["Wednesday",2022,"series","Mystery · Comedy","Wednesday Addams investigates strange events at her new school.",""],
+["Sherlock",2010,"series","Mystery · Crime","Sherlock Holmes and John Watson solve complex cases in modern London.",""],
+["The Umbrella Academy",2019,"series","Fantasy · Sci-Fi","An unusual family of adopted siblings reunites to face a global threat.",""],
+["Anne with an E",2017,"series","Drama","An imaginative orphan finds a home and a new family.",""],
+["Avatar: The Last Airbender",2005,"animation","Animation · Fantasy","A young airbender must restore balance to a world divided by war.",""],
+["The Legend of Korra",2012,"animation","Animation · Fantasy","A new Avatar faces challenges in a changing world.",""],
+["The Last of Us",2023,"series","Drama · Adventure","Two survivors travel through a dangerous world and form a bond.",""],
+["The Crown",2016,"series","Drama · History","The series follows the reign of Queen Elizabeth II.",""],
+["Brooklyn Nine-Nine",2013,"series","Comedy · Crime","Detectives at a New York police precinct navigate work and friendship.",""],
+["Modern Family",2009,"series","Comedy · Family","Three connected families navigate everyday life together.",""],
+["The Good Doctor",2017,"series","Drama","A young surgeon joins a hospital and faces professional challenges.",""],
+["Suits",2011,"series","Drama · Legal","A talented college dropout begins working at a prestigious law firm.",""],
+["The Mentalist",2008,"series","Mystery · Crime","A consultant uses his observational skills to help solve crimes.",""],
+["Prison Break",2005,"series","Drama · Thriller","A man creates an elaborate plan to help his brother escape prison.",""],
+["The 100",2014,"series","Sci-Fi · Drama","Young survivors return to Earth after humanity has lived in space.",""],
+["The Vampire Diaries",2009,"series romance","Fantasy · Romance","A teenager's life changes after meeting two mysterious brothers.",""],
+["Gilmore Girls",2000,"series","Comedy · Drama","A mother and daughter navigate life in a close-knit town.",""],
+["Heartstopper",2022,"series romance","Romance · Drama","Two schoolboys develop a close friendship that grows into something more.",""],
+["Extraordinary Attorney Woo",2022,"korean","Drama · Legal","A talented young lawyer navigates her career at a law firm.",""],
+["Twenty-Five Twenty-One",2022,"korean romance","Romance · Drama","Two young people find friendship and hope while pursuing their dreams.",""],
+["Hometown Cha-Cha-Cha",2021,"korean romance","Romance · Comedy","A dentist moves to a seaside village and meets a helpful local resident.",""],
+["Our Beloved Summer",2021,"korean romance","Romance · Drama","Former classmates reunite years after a documentary changes their lives.",""],
+["Vincenzo",2021,"korean","Crime · Comedy","A lawyer returns to South Korea and becomes involved in a battle against corruption.",""],
+["Reply 1988",2015,"korean","Drama · Comedy","Five families share friendships and memories in a Seoul neighbourhood.",""],
+["Mr Queen",2020,"korean","Comedy · Fantasy","A modern chef finds himself in the body of a queen from the past.",""],
+["Kingdom",2019,"korean","Historical · Thriller","A crown prince investigates a mysterious outbreak in a kingdom.",""],
+["Alchemy of Souls",2022,"korean romance","Fantasy · Romance","A powerful sorceress becomes connected to a young nobleman.",""],
+["Twinkling Watermelon",2023,"korean","Fantasy · Drama","A teenager travels through time and discovers more about his family.",""],
+["My Demon",2023,"korean romance","Fantasy · Romance","A businesswoman's life becomes connected to a mysterious supernatural being.",""],
+["Strong Woman Do Bong Soon",2017,"korean romance","Romance · Comedy","A young woman with extraordinary strength becomes involved in an unusual job.",""],
+["Descendants of the Sun",2016,"korean romance","Romance · Drama","A soldier and a doctor meet while working in a challenging environment.",""],
+["Weightlifting Fairy Kim Bok-joo",2016,"korean romance","Romance · Comedy","A young athlete navigates friendship, sport and growing up.",""],
+
+/* 30 NEW MOVIES */
+
+["The Prestige",2006,"movie","Mystery · Thriller","Two rival magicians become consumed by their pursuit of the perfect illusion.",""],
+["Shutter Island",2010,"movie","Mystery · Thriller","A detective investigates the disappearance of a patient from a mysterious island institution.",""],
+["The Grand Budapest Hotel",2014,"movie","Comedy · Adventure","A hotel concierge and his young assistant become involved in an extraordinary mystery.",""],
+["Dead Poets Society",1989,"movie","Drama","An unconventional teacher inspires students to discover their own voices.",""],
+["The Imitation Game",2014,"movie","History · Drama","A brilliant mathematician helps crack a complex wartime code.",""],
+["The Social Network",2010,"movie","Drama · Biography","The creation of a social networking platform changes the lives of its founders.",""],
+["The Intern",2015,"movie","Comedy · Drama","A retired businessman becomes an intern at a growing online fashion company.",""],
+["The Devil Wears Prada",2006,"movie","Comedy · Drama","A young journalist enters the demanding world of high fashion.",""],
+["The Secret Life of Walter Mitty",2013,"movie","Adventure · Drama","A quiet man embarks on a real adventure beyond his imagination.",""],
+["About Time",2013,"movie romance","Romance · Fantasy","A young man discovers an unusual family ability that changes how he approaches life.",""],
+["The Perks of Being a Wallflower",2012,"movie","Drama · Coming of Age","A quiet teenager finds friendship and belonging while navigating school life.",""],
+["The Secret Garden",2020,"movie","Fantasy · Drama","A lonely girl discovers a hidden garden that changes the lives around her.",""],
+["Enchanted",2007,"movie romance","Fantasy · Comedy","A fairy-tale princess finds herself in the middle of modern-day New York.",""],
+["The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",2005,"movie","Fantasy · Adventure","Four siblings discover a magical world hidden beyond an ordinary wardrobe.",""],
+["The Golden Compass",2007,"movie","Fantasy · Adventure","A young girl journeys across a mysterious world in search of a missing friend.",""],
+["Jumanji: Welcome to the Jungle",2017,"movie","Adventure · Comedy","Four teenagers enter a mysterious game and find themselves in another world.",""],
+["Ready Player One",2018,"movie","Sci-Fi · Adventure","A teenager enters a virtual world in search of a powerful hidden prize.",""],
+["Edge of Tomorrow",2014,"movie","Sci-Fi · Action","A soldier becomes trapped in a repeating battle and searches for a way forward.",""],
+["Arrival",2016,"movie","Sci-Fi · Drama","A linguist is recruited to communicate with mysterious visitors from another world.",""],
+["The Martian",2015,"movie","Sci-Fi · Adventure","An astronaut must find a way to survive after being stranded on Mars.",""],
+["The Greatest Showman",2017,"movie","Drama · Musical","An ambitious entertainer builds a remarkable show while discovering what matters most.",""],
+["Hidden Figures",2016,"movie","History · Drama","Three mathematicians make important contributions to America's space programme.",""],
+["The Help",2011,"movie","Drama · History","An aspiring writer documents the experiences of domestic workers in 1960s Mississippi.",""],
+["Now You See Me",2013,"movie","Mystery · Thriller","A group of illusionists perform extraordinary heists while being pursued by investigators.",""],
+["The Equalizer",2014,"movie","Action · Thriller","A quiet man uses his skills to help people facing dangerous situations.",""],
+["The Chronicles of Spiderwick",2008,"movie","Fantasy · Adventure","Three siblings uncover a hidden world of magical creatures around their new home.",""],
+["The Karate Kid",2010,"movie","Drama · Action","A young boy learns discipline and confidence through martial arts training.",""],
+["The Book Thief",2013,"movie","Drama · History","A young girl discovers the power of books during a difficult period in history.",""],
+["A Man Called Otto",2022,"movie","Comedy · Drama","A lonely man finds unexpected connections with the people around him.",""],
+["The Adam Project",2022,"movie","Sci-Fi · Adventure","A time-travelling pilot meets his younger self on an unexpected mission.",""],
+
+/* 20 NEW ANIME */
+
+["Erased",2016,"anime","Anime · Mystery · Thriller","A young man discovers he can travel back in time to prevent tragic events.",""],
+["Code Geass",2006,"anime","Anime · Sci-Fi · Drama","A young strategist gains an extraordinary power and begins a rebellion.",""],
+["Steins;Gate",2011,"anime","Anime · Sci-Fi · Mystery","A group of friends accidentally discover a way to send messages through time.",""],
+["Mob Psycho 100",2016,"anime","Anime · Action · Comedy","A quiet boy with extraordinary psychic abilities tries to understand himself.",""],
+["Vinland Saga",2019,"anime","Anime · Historical · Drama","A young warrior searches for meaning in a world shaped by conflict and ambition.",""],
+["The Apothecary Diaries",2023,"anime","Anime · Mystery · Historical","A clever young woman uses her knowledge of medicine to solve mysteries in an imperial palace.",""],
+["Frieren: Beyond Journey's End",2023,"anime","Anime · Fantasy · Adventure","An immortal elf reflects on friendship, time and the meaning of human connections.",""],
+["Spy x Family",2022,"anime","Anime · Comedy · Action","A spy creates an unusual family for a secret mission, unaware of everyone's hidden abilities.",""],
+["Kaguya-sama: Love Is War",2019,"anime romance","Anime · Romance · Comedy","Two brilliant students turn their feelings into a battle of clever strategies.",""],
+["The Promised Neverland",2019,"anime","Anime · Mystery · Thriller","A group of children uncover a secret about the orphanage they call home.",""],
+["Dororo",2019,"anime","Anime · Fantasy · Adventure","A young warrior travels across the land to reclaim what was taken from him.",""],
+["Noragami",2014,"anime","Anime · Fantasy · Action","A minor god searches for recognition while becoming involved in the lives of humans.",""],
+["86 Eighty-Six",2021,"anime","Anime · Sci-Fi · Drama","Young soldiers fight in a conflict shaped by discrimination and political deception.",""],
+["The Garden of Words",2013,"anime","Anime · Romance · Drama","Two strangers form an unexpected connection during rainy mornings.",""],
+["Josee, the Tiger and the Fish",2020,"anime romance","Anime · Romance · Drama","A university student and a young artist gradually change each other's perspectives.",""],
+["The Girl Who Leapt Through Time",2006,"anime","Anime · Sci-Fi · Romance","A teenager discovers the ability to travel through time and learns that choices have consequences.",""],
+["Maquia: When the Promised Flower Blooms",2018,"anime","Anime · Fantasy · Drama","An ageless girl discovers the meaning of family while raising a human child.",""],
+["Wolf Children",2012,"anime","Anime · Fantasy · Drama","A young mother raises two unusual children while trying to give them a place in the world.",""],
+["The Tale of the Princess Kaguya",2013,"anime","Anime · Fantasy · Drama","A mysterious girl grows into a young woman while discovering the expectations placed upon her.",""],
+["Black Clover",2017,"anime","Anime · Fantasy · Action","A determined boy without magical abilities pursues his dream of becoming the Wizard King.",""]
+
+];
+
+/* POSTER FALLBACK */
+
+function splitTitleLines(title, maxCharsPerLine = 20) {
+    const words = title.split(/\s+/);
+    const lines = [];
+    let current = "";
+
+    for (const word of words) {
+        const next = current ? `${current} ${word}` : word;
+        if (next.length <= maxCharsPerLine) {
+            current = next;
+        } else {
+            if (current) lines.push(current);
+            current = word;
+        }
+    }
+    if (current) lines.push(current);
+    return lines.slice(0, 4);
+}
+
+function makeFallback(title) {
+    const safeTitle = title.replace(/[<>&"]/g, "");
+    const lines = splitTitleLines(safeTitle, 20);
+    const fontSize = safeTitle.length > 28 ? 22 : safeTitle.length > 18 ? 26 : 32;
+    const lineHeight = fontSize * 1.25;
+    const startY = 365 - ((lines.length - 1) * lineHeight) / 2;
+
+    const tspans = lines
+        .map((line, i) => `<tspan x="250" dy="${i === 0 ? 0 : lineHeight}">${line}</tspan>`)
+        .join("");
+
+    const svg = `
+    <svg xmlns="http://www.w3.org/2000/svg" width="500" height="750">
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#292B3A"/>
+          <stop offset="100%" stop-color="#171923"/>
+        </linearGradient>
+      </defs>
+      <rect width="500" height="750" fill="url(#bg)"/>
+      <circle cx="250" cy="280" r="145" fill="#C6A9B8" opacity=".08"/>
+      <text x="250" y="160" fill="#C5A46D" font-size="24"
+        text-anchor="middle" letter-spacing="7">REVERIE</text>
+      <text x="250" y="${startY}" fill="#F1E8DF" font-size="${fontSize}"
+        text-anchor="middle" font-family="Georgia">${tspans}</text>
+      <text x="250" y="680" fill="#AAA6B5" font-size="17"
+        text-anchor="middle" letter-spacing="5">ENTER THIS WORLD</text>
+    </svg>`;
+
+    return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+}
+
+/* CREATE MOVIE CARDS */
+
+const movieGrid = document.getElementById("movieGrid");
+
+movies.forEach(movie => {
+
+    const [title, year, category, genre, synopsis, poster] = movie;
+
+    const card = document.createElement("article");
+    card.className = "movie-card";
+    card.tabIndex = 0;
+
+    card.dataset.title = title;
+    card.dataset.year = year;
+    card.dataset.category = category;
+    card.dataset.genre = genre;
+    card.dataset.synopsis = synopsis;
+
+    const image = document.createElement("img");
+    image.className = "movie-poster";
+    image.alt = title + " poster";
+    image.loading = "lazy";
+    image.src = poster || makeFallback(title);
+
+    image.onerror = function() {
+        this.onerror = null;
+        this.src = makeFallback(title);
+    };
+
+    const info = document.createElement("div");
+    info.className = "movie-info";
+
+    const heading = document.createElement("h4");
+    heading.textContent = title;
+
+    const description = document.createElement("p");
+    description.textContent = year + " · " + genre.split(" · ")[0];
+
+    info.appendChild(heading);
+    info.appendChild(description);
+
+    card.appendChild(image);
+    card.appendChild(info);
+
+    movieGrid.appendChild(card);
+
+});
+
+/* SEARCH AND FILTERING */
+
+const searchInput = document.getElementById("movieSearch");
+const filterButtons = document.querySelectorAll(".filter-btn");
+const noResults = document.getElementById("noResults");
+const resultCount = document.getElementById("resultCount");
+
+let selectedCategory = "all";
+
+function filterMovies() {
+
+    const searchTerm = searchInput.value.toLowerCase().trim();
+    const movieCards = document.querySelectorAll(".movie-card");
+
+    let visibleCount = 0;
+
+    movieCards.forEach(card => {
+
+        const title = card.dataset.title.toLowerCase();
+        const year = card.dataset.year.toLowerCase();
+        const genre = card.dataset.genre.toLowerCase();
+        const synopsis = card.dataset.synopsis.toLowerCase();
+        const categories = card.dataset.category.split(" ");
+
+        const matchesSearch =
+            title.includes(searchTerm) ||
+            year.includes(searchTerm) ||
+            genre.includes(searchTerm) ||
+            synopsis.includes(searchTerm);
+
+        const matchesCategory =
+            selectedCategory === "all" ||
+            categories.includes(selectedCategory);
+
+        const visible = matchesSearch && matchesCategory;
+
+        card.style.display = visible ? "" : "none";
+
+        if (visible) visibleCount++;
+
+    });
+
+    noResults.hidden = visibleCount !== 0;
+
+    resultCount.textContent =
+        visibleCount + (visibleCount === 1 ? " title found" : " titles found");
+}
+
+/* FILTER BUTTONS */
+
+filterButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        filterButtons.forEach(btn => btn.classList.remove("active"));
+
+        button.classList.add("active");
+
+        selectedCategory = button.dataset.category;
+
+        filterMovies();
+
+    });
+
+});
+
+/* SEARCH */
+
+searchInput.addEventListener("input", filterMovies);
+
+/* MOVIE DETAILS MODAL */
+
+const movieModal = document.getElementById("movieModal");
+const modalPoster = document.getElementById("modalPoster");
+const modalTitle = document.getElementById("modalTitle");
+const modalMeta = document.getElementById("modalMeta");
+const modalSynopsis = document.getElementById("modalSynopsis");
+const closeModal = document.getElementById("closeModal");
+
+let lastFocusedCard = null;
+
+function openCardModal(card) {
+
+    lastFocusedCard = card;
+
+    const poster = card.querySelector(".movie-poster");
+
+    modalPoster.src = poster.src;
+    modalPoster.alt = poster.alt;
+
+    modalTitle.textContent = card.dataset.title;
+
+    modalMeta.textContent =
+        card.dataset.year + " · " + card.dataset.genre;
+
+    modalSynopsis.textContent = card.dataset.synopsis;
+
+    movieModal.classList.add("show");
+    document.body.style.overflow = "hidden";
+
+    closeModal.focus();
+}
+
+movieGrid.addEventListener("click", event => {
+
+    const card = event.target.closest(".movie-card");
+
+    if (!card) return;
+
+    openCardModal(card);
+
+});
+
+movieGrid.addEventListener("keydown", event => {
+
+    if (event.key !== "Enter" && event.key !== " ") return;
+
+    const card = event.target.closest(".movie-card");
+
+    if (!card) return;
+
+    event.preventDefault();
+
+    openCardModal(card);
+
+});
+
+function closeMovieModal() {
+
+    movieModal.classList.remove("show");
+
+    document.body.style.overflow = "";
+
+    if (lastFocusedCard) {
+        lastFocusedCard.focus();
+        lastFocusedCard = null;
+    }
+}
+
+closeModal.addEventListener("click", closeMovieModal);
+
+movieModal.addEventListener("click", event => {
+
+    if (event.target === movieModal) {
+        closeMovieModal();
+    }
+
+});
+
+document.addEventListener("keydown", event => {
+
+    if (
+        event.key === "Escape" &&
+        movieModal.classList.contains("show")
+    ) {
+        closeMovieModal();
+    }
+
+});
+
+/* INITIAL DISPLAY */
+
+filterMovies();
+
+</script>
+
+</body>
+</html>
